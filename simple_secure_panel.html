@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Secure Panel</title>
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:#111;
+  color:#b6ffb6;
+  font-family: Consolas, monospace;
+}
+#wrap{
+  padding:50px;
+  font-size:26px;
+}
+input{
+  width:60%;
+  padding:12px;
+  font-size:26px;
+  background:#1b1b1b;
+  color:#b6ffb6;
+  border:2px solid #b6ffb6;
+}
+button{
+  padding:12px 20px;
+  font-size:24px;
+  margin-top:15px;
+  cursor:pointer;
+  border:none;
+}
+#authBtn{background:#ff4d4d;color:#fff;}
+#buyBtn{background:#ffaa33;color:#000;margin-left:10px;}
+#panel{display:none;margin-top:40px;}
+#result{margin-top:30px;font-size:28px;}
+.danger{color:#ff4d4d;}
+.safe{color:#66ff66;}
+</style>
+</head>
+<body>
+
+<div id="wrap">
+  <div>ENTER MASTER KEY</div>
+  <input id="keyInput" placeholder="Enter key">
+  <br>
+  <button id="authBtn" onclick="checkKey()">AUTHENTICATE</button>
+  <button id="buyBtn" onclick="buy()">BUY KEY</button>
+
+  <div id="panel">
+    <hr>
+    <div>ENTER PERIOD NUMBER</div>
+    <input id="period">
+    <br>
+    <button id="authBtn" onclick="result()">CHECK RESULT</button>
+    <div id="result"></div>
+  </div>
+</div>
+
+<script>
+// key hidden in script
+const _k = atob("SEFDS01BU1RFUg=="); // HACKMASTER
+
+function checkKey(){
+  if(document.getElementById('keyInput').value === _k){
+    document.getElementById('panel').style.display='block';
+  }else{
+    alert('ACCESS DENIED');
+  }
+}
+
+function result(){
+  let n=Math.floor(Math.random()*10);
+  let size=n>=5?'BIG':'SMALL';
+  let col=(n==0||n==5)?'VIOLET':(n%2==0?'GREEN':'RED');
+  document.getElementById('result').innerHTML =
+    '<span class="safe">NUMBER:</span> '+n+'<br>'+
+    '<span class="safe">SIZE:</span> '+size+'<br>'+
+    '<span class="danger">COLOUR:</span> '+col;
+}
+
+function buy(){
+  window.open('https://t.me/ownerx999','_blank');
+}
+</script>
+
+</body>
+</html>
